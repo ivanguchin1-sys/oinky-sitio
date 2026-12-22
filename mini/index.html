@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es-UY" class="quieta sin3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oinky Mini</title>
+<meta name="claude:search" content="Página de presentación de Oinky Mini, una app para anotar cuánta plata pusiste, dónde y cuándo vence. Al desplazarse, una escena 3D animada cuenta la historia: un chanchito se traga papelitos, sale un celular, una moneda baja escalones, hace de sol y de luna, y cae en la ranura. Incluye preguntas frecuentes y un final donde se le tiran monedas al chanchito.">
+<meta name="description" content="Oinky Mini contesta tres preguntas: cuánta plata pusiste, dónde y cuándo vence. Tus datos viven solo en tu teléfono.">
+<meta name="theme-color" content="#F9F2BE">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fuente/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>
+// Sin JavaScript queda la versión quieta. La versión con movimiento necesita WebGL. Con «reducir movimiento» activado se muestra la versión quieta, salvo que la persona elija la otra.
+(function () {
+  var d = document.documentElement, quiere = false; try { quiere = sessionStorage.getItem('oinky-movimiento') === 'si'; } catch (e) {}
+  var gl; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  if (!gl) d.className = 'quieta sin3d'; else if (matchMedia('(prefers-reduced-motion: reduce)').matches && !quiere) d.className = 'quieta'; else d.className = 'viva';
+})();
+</script>
+</head>
+<body>
+<a class="saltar" href="#dudas">Ir a las preguntas</a>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="img/icono.png" alt="" width="40" height="40"><span>Oinky Mini</span></a>
+  <nav aria-label="Secciones">
+    <a href="#cuanto">Cuánto</a><a href="#donde">Dónde</a><a href="#cuando">Cuándo vence</a><a href="#dudas">Preguntas</a>
+  </nav>
+  <button id="sonido" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="ondas" d="M15 9a4 4 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tachado" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sonido</span></button>
+</header>
+
+<main>
+  <section id="inicio" class="cap" data-cap="inicio">
+    <div class="cuadro">
+      <h1 class="t3" data-modo="salta" data-desde="-1" data-hasta="2">¿Dónde <br class="v">puse <br class="h">la <br class="v">plata?</h1>
+      <img class="chancho-plano" data-ancla="chancho" src="img/chanchito.webp" alt="Un chanchito rosado, tirado panza arriba y muy tranquilo" width="1100" height="868">
+      <p class="copia izq" data-desde="-1" data-hasta=".12">En un papelito, en un chat, en un audio de 4:47 y en una planilla que se llama FINAL_v7.</p>
+      <a class="seguir" href="#oinky" data-desde="-1" data-hasta=".12"><span>Deslizá y el chanchito se traga el lío</span><i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section id="oinky" class="cap" data-cap="oinky">
+    <div class="cuadro">
+      <h2 class="t3" data-modo="brota" data-desde=".04" data-hasta=".9">Oinky <br>Mini</h2>
+      <p class="copia" data-desde=".1" data-hasta=".9">Contesta tres preguntas sobre la plata que pusiste. Y nada más.</p>
+      <p class="fichas" data-desde=".16" data-hasta=".9"><a href="#cuanto">¿Cuánto?</a><a href="#donde">¿Dónde?</a><a href="#cuando">¿Cuándo vence?</a></p>
+      <i data-ancla="cel"></i><i data-ancla="chancho"></i><i data-ancla="mon"></i>
+      <img class="foto" src="img/h0.webp" alt="Inicio de la app: US$ 6.500 puestos, lo que vence y dónde está cada parte" width="720" height="1600" loading="lazy">
+    </div>
+  </section>
+
+  <section id="cuanto" class="cap" data-cap="cuanto">
+    <div class="cuadro">
+      <h2 class="t3" data-modo="brota" data-desde=".05" data-hasta=".93">¿Cuánto <br>puse?</h2>
+      <p class="cifra t3" data-modo="cifra" data-desde="9" data-hasta="9" aria-hidden="true">3.500</p>
+      <p class="copia" data-desde=".08" data-hasta=".93">Escribís el número y guardás. Es lo que pusiste menos lo que sacaste: los intereses y las subas no se mezclan.</p>
+      <i data-ancla="cel"></i><i data-ancla="chancho"></i><i data-ancla="total"></i><i data-ancla="mon"></i>
+      <img class="foto" src="img/a4k.webp" alt="Pantalla Anotar: 3.500 dólares, dónde y cuándo" width="720" height="1600" loading="lazy">
+    </div>
+  </section>
+
+  <section id="donde" class="cap" data-cap="donde">
+    <div class="cuadro">
+      <h2 class="t3" data-modo="brota" data-desde=".07" data-hasta=".9">¿Dónde?</h2>
+      <p class="copia" data-desde=".12" data-hasta=".9">Cada lugar con lo suyo: el broker, el banco, la cooperativa o el colchón. De un vistazo.</p>
+      <i data-ancla="fila0"></i><i data-ancla="fila1"></i><i data-ancla="fila2"></i><i data-ancla="chancho"></i>
+      <img class="foto" src="img/h1.webp" alt="Dónde está: Broker US$ 4.500, Mi banco US$ 3.500, Cooperativa US$ 2.000" width="720" height="1600" loading="lazy">
+    </div>
+  </section>
+
+  <section id="cuando" class="cap" data-cap="cuando">
+    <div class="cuadro">
+      <h2 class="t3" data-modo="brota" data-desde=".04" data-hasta=".6">¿Cuándo <br>vence?</h2>
+      <p class="copia" data-desde=".07" data-hasta=".6">Te avisa unos días antes y otra vez el mismo día. El aviso dice qué vence y dónde, nunca cuánto.</p>
+      <h3 class="t3" data-modo="brota" data-desde=".63" data-hasta=".81">¿Lo <br>cobraste?</h3>
+      <p class="copia" data-desde=".65" data-hasta=".81">Hasta que digas «Lo cobré» o «Lo renové», para la app sigue puesto.</p>
+      <h3 class="t3" data-modo="estampa" data-desde=".84" data-hasta=".97">Listo.</h3>
+      <p class="copia" data-desde=".86" data-hasta=".97">Un toque y la cuenta queda al día.</p>
+      <i data-ancla="cal"></i><i data-ancla="aviso"></i><i data-ancla="cel"></i><i data-ancla="chancho"></i>
+      <img class="foto" src="img/v0.webp" alt="Un plazo fijo que vence hoy, con los botones Lo cobré y Lo renové" width="720" height="1600" loading="lazy">
+    </div>
+  </section>
+
+  <section id="moneda" class="cap" data-cap="moneda">
+    <div class="cuadro">
+      <h2 class="t3 dolares" data-modo="persiana" data-desde=".05" data-hasta="9">Dólares</h2>
+      <h3 class="t3 pesos" data-modo="persiana" data-desde="9" data-hasta="9">Pesos</h3>
+      <p class="copia" data-desde=".09" data-hasta=".92">Una moneda por vez: un toque y toda la pantalla es de la otra. También hay euros y UI.</p>
+      <div class="seg" role="group" aria-label="Moneda que muestra el celular" data-desde=".12" data-hasta=".92"><button type="button" id="ver-dolares" aria-pressed="true">Dólares</button><button type="button" id="ver-pesos" aria-pressed="false">Pesos</button><b aria-hidden="true"></b></div>
+      <i data-ancla="cel"></i><i data-ancla="chancho"></i><i data-ancla="mon"></i>
+      <img class="foto" src="img/p1.webp" alt="La misma pantalla en pesos: $ 125.000" width="720" height="1600" loading="lazy">
+    </div>
+  </section>
+
+  <section id="pide" class="cap" data-cap="pide">
+    <div class="cuadro">
+      <h2 class="t3" data-modo="brota" data-desde=".03" data-hasta=".2">¿Y qué <br>te pide?</h2>
+      <p class="t3 no" data-modo="estampa" data-desde=".3" data-hasta=".42" aria-label="¿Tu mail? No.">No.</p>
+      <p class="t3 no" data-modo="estampa" data-desde=".5" data-hasta=".61" aria-label="¿Tu contraseña? Tampoco.">Tampoco.</p>
+      <p class="t3 no" data-modo="estampa" data-desde=".69" data-hasta=".79" aria-label="¿Internet? Ni ahí.">Ni ahí.</p>
+      <p class="t3 casi" data-modo="brota" data-desde=".82" data-hasta=".96">Casi nada.</p>
+      <p class="copia" data-desde=".84" data-hasta=".96">Ni mail, ni contraseña, ni conexión. La abrís y anotás.</p>
+      <i data-ancla="chancho"></i><i data-ancla="campo"></i>
+    </div>
+  </section>
+
+  <section id="dudas" class="cap" data-cap="dudas">
+    <div class="cuadro" aria-hidden="true"><i data-ancla="chancho"></i><i data-ancla="mon"></i></div>
+    <div class="hoja">
+      <h2>Lo que falta preguntar</h2>
+      <div class="lista-dudas">
+        <details name="dudas" open><summary>¿Se conecta con mi banco?</summary><p>No. Lo que ves es lo que anotaste vos. La app no se conecta a internet, así que no puede leer ninguna cuenta ni mover plata.</p></details>
+        <details name="dudas"><summary>¿Me dice cuánto gané?</summary><p>No, y es a propósito. Muestra lo que pusiste, no lo que vale hoy. Los valores y las ganancias están en Oinky, la app completa.</p></details>
+        <details name="dudas"><summary>¿Cuándo llegan los avisos?</summary><p>Elegís si el primero llega 1, 3 o 7 días antes. El segundo llega el día que vence. Los dos, a las 9 de la mañana.</p></details>
+        <details name="dudas"><summary>¿Y si cobré solo una parte?</summary><p>Cambiás el monto al tocar «Lo cobré». El resto sigue puesto.</p></details>
+        <details name="dudas"><summary>¿Puedo ver todo junto?</summary><p>Sí. «Total» suma todo en dólares, aproximado, con las cotizaciones que pongas vos.</p></details>
+        <details name="dudas"><summary>¿Qué pasa si cambio de teléfono?</summary><p>Guardás una copia desde Ajustes y la restaurás en el nuevo. La copia la manejás vos: nadie más la tiene.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="noche" class="cap" data-cap="noche">
+    <div class="cuadro">
+      <h2 class="t3" data-modo="brota" data-desde=".05" data-hasta=".5">Tus datos <br>viven en <br>tu teléfono.</h2>
+      <h3 class="t3" data-modo="brota" data-desde=".55" data-hasta=".93">Y de ahí <br>no salen.</h3>
+      <p class="copia" data-desde=".58" data-hasta=".93">No hay cuenta ni servidor. Si querés una copia, la guardás vos.</p>
+      <i data-ancla="cel"></i><i data-ancla="chancho"></i><i data-ancla="mon"></i><i data-ancla="piso"></i>
+      <img class="foto" src="img/n0.webp" alt="La app en modo oscuro" width="720" height="1600" loading="lazy">
+    </div>
+  </section>
+
+  <section id="final" class="cap" data-cap="final">
+    <div class="cuadro">
+      <i data-ancla="chancho"></i>
+      <img class="foto chancho-final" src="img/logo.webp" alt="El chanchito de Oinky con su moneda" width="420" height="331" loading="lazy">
+      <h2 class="t3" data-modo="brota" data-desde=".3" data-hasta="9">Oinky Mini</h2>
+      <p class="copia" data-desde=".4" data-hasta="9">Cuánto, dónde y cuándo vence. Nada más.</p>
+      <p class="pronto" data-desde=".5" data-hasta="9"><strong>Próximamente en App Store y Google Play</strong></p>
+      <p class="alcancia" data-desde=".6" data-hasta="9" id="alcancia" aria-live="polite">Tocá donde quieras para tirarle una moneda.</p>
+      <footer data-desde=".6" data-hasta="9"><span>© 2026 Oinky Mini</span><span>Las pantallas muestran datos de ejemplo. Los avisos están recreados.</span><a href="#inicio">Volver arriba</a></footer>
+    </div>
+  </section>
+</main>
+<button id="mover" type="button">Ver la página con movimiento</button>
+<div id="oinc" aria-hidden="true">¡oinc!</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
